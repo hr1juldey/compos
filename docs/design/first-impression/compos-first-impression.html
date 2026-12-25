@@ -332,26 +332,27 @@ footer li{margin-bottom:4px}
   <div class="stage">
     <div class="pair">
       <div class="cell">
-        <div class="tag"><i></i>Today, Emacs keys</div>
+        <div class="tag" id="s2t-tag"><i></i>Today, Emacs keys</div>
         <div class="mock paper" id="s2t"></div>
         <div class="keys" id="s2tk"></div>
       </div>
       <div class="cell proposed">
-        <div class="tag"><i></i>Proposed, the Standard preset</div>
+        <div class="tag" id="s2p-tag"><i></i>Proposed, the Standard preset</div>
         <div class="mock" id="s2p"></div>
         <div class="keys" id="s2pk"></div>
       </div>
     </div>
   </div>
   <div class="notes">
-    <div class="note"><span class="k">Today</span><b>Ctrl S</b> starts a search. <b>Ctrl Z</b> is undefined. <b>Ctrl F</b> moves one character. Saving is <code>C-x C-s</code>, opening a file is <code>C-x C-f</code> or <code>s-o</code>, and on Linux the palette draws the Super chord as a Mac glyph.</div>
-    <div class="note proposed"><span class="k">Proposed</span><b>Ctrl S</b> saves. <b>Ctrl Z</b> undoes. <b>Ctrl F</b> finds. The same actions draw <code>⌘</code> on a Mac. Emacs classic stays one choice away and keeps every chord.</div>
+    <div class="note" id="s2n-t"><span class="k">Today</span></div>
+    <div class="note proposed" id="s2n-p"><span class="k">Proposed</span></div>
   </div>
   <div class="echoes">
     <div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAAiCAIAAABqYnPmAAAELElEQVR4nO3cUUhbVxgH8K9D71VIAsagkYCZ7TYNWjSDuHTUbBilLHlY0w28hVYZS/YQtxIUKhk4pI45C1oRzR60DKOwBDrMHhrY0Dwkgw5SjIIyqVWbB2PNpkKuEHObhz1k7KFjdpvV49b/jzwdkpvvQP45+c655NRrhnYCAHZeYl0AwIsOIQRgDCEEYAwhBGAMIQRgDCEEYAwhBGAMIQRgLI91Af8lP98b+POg7lzn8VcC/ydYCQEYQwgBGEMIARg7VE/IVTf6Rq06/o+B9Ez3wCczu4eu6nC4onduXBusibvtU4HHWcbFADzLoUIoLYUuvR1SmQRff90vnuG2yYT0vOoCeGEc3+4op64U7I0tRu3pYko9igcnvxsMJjLKcpvzosOk1XDptVhszHM3sLLPKc+0Xn/PYSxV8Om1uUWvJ+Bf2pdXWybGzToiEh+OTSZrbYba7R+E9tCasrLVaW01aRTS1sJMqM9zfzn3TcApGlzXOowafufh9JBvMLwrEXHqmp5bVyzy+Ej31+Ox/WObO8ABjqgnLFBpSypyD3UBR0RUoLNZO6zKBc+wWfD0BBOiRETyervgNqa8Xf1mh29Wpu+5YTUoiddq68vE4E1Pa+8iVRs67PoKjsT4/b6ubybm0iTXmo35kXHfx0OxDSqxuIROU17UH+ibTnBGU6uxhMuVIC9Sbd4bvR3dUL4ifHhOJ8uN5vF8Pi8rVBzNtAH+hSNZCTmtYWDiYj1PRJRZDAjtkWUpm4rvpOis2S5oHsQjM1FvOCHKzpzXl/LFpW7PWXfulRmNrjgvGgt91BYiIpI9mW2pc6hLVByt7yWj4bSq6Qllkv6hO96VLBFx6jpzjSKzFBq5HVmXIv6vcm9fRES0HZ/2RwM7cd5Y5y5TyDkiIunxfOeleZzrwYlyJCGUNhdHPhNVuc/9dmJDIqLsetDXtjlvbq5rqK5y9L7p+OlOW2+SiDIPZoX24PIeEVcgp31RylO9YfnCZah/WfH7js+jp66eTv2D1jNLlCUi/plPBGDkaHpCaTcafmqPtKDKcqH11Q3/+JSXq+q5dcUiK+KlxR9jW20WfbstGdjMP29rrN++6/h89XSzvqEs7eseG50rtI8623IXkJUYXi+vLc4nTl6rrxHV4trS6vpOYnYx1WQ0OGxiJKMVWipT/qlPg+m/qgs9IZxAz+2IQuPsXHAedETBc4UVb73vEy4TEW0uD9yMLOyJ3Pi3PZy13Xm5iYi24xP++K+SKPq/n9ZesFz/oHZpdWFlI9Ns6nOt2qfL3f1mHRGRRui6KtDWhHP4y1gyOORTud51uK7aMjvzM2FvOCmS/ID5oieEk+YU/ujp78O9o3AUcMcMAGMIIQBj+DkKwBhWQgDGEEIAxhBCAMYQQgDGEEIAxhBCAMYQQgDGEEIAxhBCAMZ+A+8Td9eK2C/lAAAAAElFTkSuQmCC" alt="echo line: No previous search"><div class="cap">Ctrl S → "No previous search"</div></div>
     <div><img src="data:image/png;base64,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" alt="echo line: C-z is undefined"><div class="cap">Ctrl Z → "C-z is undefined"</div></div>
     <div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAAiCAIAAABqYnPmAAAAvklEQVR4nO3cMWpCQQBFUQ3uIjYBscz+12EpggG/NoKkyAJsRcXO3GLOKad6zYUphpmffjazG8dpv1p/z4D/sng82m03j4fAm9xH+Ln8SnbAsD7qATA6EUJMhBATIcQWx2lfb4Chzf9+T/UGGJrrKMRECDERQkyEEBMhxEQIMRFCTIQQEyHERAgxEULsyfcWr13Oh3fsgGF5wA0x11GIiRBiIoSYCCEmQoiJEGIihJgIISZCiIkQYiKEmAghdgUdeRPasSZIGAAAAABJRU5ErkJggg==" alt="echo line: empty"><div class="cap">Ctrl F → the echo stays empty, the point moves one character</div></div>
   </div>
+  <p class="small" id="echo-note" style="margin-top:10px"></p>
 </section>
 
 <section class="scene" id="s3">
@@ -396,7 +397,7 @@ footer li{margin-bottom:4px}
     </div>
   </div>
   <div class="notes">
-    <div class="note"><span class="k">Today</span>Palette, v0.9.47, Linux. The key column reads <code>⌘-o</code>, <code>^-x ^-b</code>, <code>^-x ^-s</code>, <code>^-z</code>.</div>
+    <div class="note" id="s4n-t"><span class="k">Today</span></div>
     <div class="note proposed"><span class="k">Proposed</span>Saved from the toolbar three times: on the third the echo names the key. Saved by key three times: the hint retires. The rung moves by itself. Counters keep command names only, never text, and a page shows what has been learned.</div>
   </div>
   <svg class="tl" viewBox="0 0 1100 270" role="img" aria-label="Which surface shows a hint on which day">
@@ -646,13 +647,20 @@ function scene(id,play){const el=document.getElementById(id);const s={el,play,to
   const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)s.start()}
 window.__deck={scenes};
 
-/* shared platform state */
+/* shared platform state: the keycaps, the pressed keys and the notes all follow it */
 let platform='linux',pinned=false;
 const PLATS=['linux','win','mac'];
-const hm=location.hash.match(/platform=(\w+)/);if(hm){platform=hm[1];pinned=true}
-$$('#plat button').forEach(b=>b.addEventListener('click',()=>{pinned=true;platform=b.dataset.platform;syncPlatform();$('#platnote').textContent='pinned; the link carries it'}));
+const hm=location.hash.match(/platform=(\w+)/);if(hm){platform=PLATS.includes(hm[1])?hm[1]:'linux';pinned=true}
+const K=(n)=>combo(n,platform).join('');
+const PTXT={
+ linux:{tag:'Today, Emacs keys, on Linux',today:'<b>Ctrl S</b> starts a search. <b>Ctrl Z</b> is undefined. <b>Ctrl F</b> moves one character. Saving is <code>C-x C-s</code>. Opening a file is <code>C-x C-f</code> or <code>s-o</code>, the Super key, which GNOME takes for its own overview; the palette draws that chord as <code>⌘-o</code>.',pal:'Palette, v0.9.47, Linux. The key column reads <code>⌘-o</code>, <code>^-x ^-b</code>, <code>^-x ^-s</code>, <code>^-z</code>: a Mac glyph for the Win key.',echo:'Crops from this run, Linux.'},
+ win:{tag:'Today, Emacs keys, on Windows',today:'The same keymap file: <b>Ctrl S</b> starts a search, <b>Ctrl Z</b> is undefined, <b>Ctrl F</b> moves one character (not run here). Saving is <code>C-x C-s</code>. Opening a file is <code>C-x C-f</code> or <code>s-o</code>, the Win key, which Windows keeps for its own shortcuts; the palette draws that chord as <code>⌘-o</code>.',pal:'Palette, v0.9.47, as a Windows user sees it: the key column reads <code>⌘-o</code>, <code>^-x ^-b</code>, <code>^-x ^-s</code>, <code>^-z</code>: a Mac glyph for the Win key.',echo:'Crops from the Linux run. The Ctrl chords come from the same keymap file on Windows; not run there.'},
+ mac:{tag:'Today, Emacs keys, on a Mac',today:'<b>Ctrl S</b> starts a search, <b>Ctrl Z</b> is undefined, <b>Ctrl F</b> moves one character (not run here). <code>s-o</code> is <code>⌘O</code> on a Mac, so the palette\'s glyph is right here. <b>⌘S does not save</b>: saving is <code>C-x C-s</code>.',pal:'Palette, v0.9.47, as a Mac user sees it: <code>⌘-o</code> is right on a Mac. The first keys it teaches are still <code>^-x</code> chords.',echo:'Crops from the Linux run. The Ctrl chords come from the same keymap file on a Mac; not run there.'}};
+function platformText(){const t=PTXT[platform];$('#s2t-tag').innerHTML='<i></i>'+t.tag;$('#s2p-tag').innerHTML='<i></i>Proposed, the Standard preset, '+(platform==='mac'?'⌘ keys':'Ctrl keys');$('#s2n-t').innerHTML='<span class="k">Today</span>'+t.today;$('#s2n-p').innerHTML='<span class="k">Proposed</span><b>'+K('save')+'</b> saves. <b>'+K('undo')+'</b> undoes. <b>'+K('find')+'</b> finds. <b>'+K('open')+'</b> opens a file. Emacs classic stays one choice away and keeps every chord.';$('#s4n-t').innerHTML='<span class="k">Today</span>'+t.pal;$('#echo-note').textContent=t.echo}
+function applyPlatform(p){platform=p;syncPlatform();platformText();paintS1();paintS2();paintS3();paintS4();paintS5();paintS6();$$('.pair').forEach(equalize)}
+$$('#plat button').forEach(b=>b.addEventListener('click',()=>{pinned=true;applyPlatform(b.dataset.platform);$('#platnote').textContent='pinned to '+b.textContent+'; a link carries it'}));
 function syncPlatform(){$$('#plat button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.platform===platform)));if(location.hash.indexOf('platform=')<0&&!pinned)return;history.replaceState(null,'','#s2?platform='+platform)}
-function cyclePlatform(){if(pinned)return;platform=PLATS[(PLATS.indexOf(platform)+1)%3];syncPlatform()}
+function cyclePlatform(){if(pinned)return;applyPlatform(PLATS[(PLATS.indexOf(platform)+1)%3])}
 
 /* s1: the door */
 const S1={welcome:true,room:'Start',level:0,platform:'linux',agent:'claude',started:false,edits:false,modified:true,echo:''};
@@ -696,7 +704,7 @@ scene('s2',async t=>{
 const S3T={skin:'paper',level:3,room:'Code',edits:'accepted',agent:'claude',started:true,review:'none',chat:[['agent','Three changes accepted.']],modified:false,echo:'',platform:'linux'};
 let look='dark';
 const S3P={level:0,room:'Code',edits:'accepted',agent:'claude',started:true,review:'none',chat:[['you','Add an Install section for Linux.'],['agent','Three edits in README.md. Accepted.']],modified:false,echo:'Accepted 3 changes',platform:'linux'};
-function paintS3(){S3P.skin=look;paint($('#s3t'),S3T);paint($('#s3p'),S3P)}
+function paintS3(){S3P.skin=look;S3T.platform=platform;S3P.platform=platform;paint($('#s3t'),S3T);paint($('#s3p'),S3P)}
 $$('#look button').forEach(b=>b.addEventListener('click',()=>{look=b.dataset.look;$$('#look button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));paintS3()}));
 
 /* s4: depth by habit */
@@ -755,7 +763,7 @@ scene('s6',async t=>{
 
 /* s7: the installer, static */
 paint($('#s7p'),{room:'Start',level:0,welcome:true,agent:'claude',started:false,edits:false,modified:true,echo:'',platform:'linux',overlay:'install'});
-syncPlatform();paintS1();paintS2();paintS3();paintS4();paintS5();paintS6();$$('.pair').forEach(equalize);
+syncPlatform();platformText();paintS1();paintS2();paintS3();paintS4();paintS5();paintS6();$$('.pair').forEach(equalize);
 })();
 </script>
 </body>
