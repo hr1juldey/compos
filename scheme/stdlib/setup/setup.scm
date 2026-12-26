@@ -639,6 +639,10 @@
 ;; keys. Each door is a compos: link, so a click runs the setup command it
 ;; names. One real job comes first: a user without a model can still open,
 ;; edit and save.
+(define (setup--keys stock preset)
+  ;; the chord the current keymap preset answers with
+  (if (and (boundp 'standard-keys) standard-keys) preset stock))
+
 (define (setup-welcome-document)
   (string-append
     "# Welcome to Compos\n\n"
@@ -648,21 +652,23 @@
     "---\n\n"
     "## Do one job now\n\n"
     (setup--table '("Step" "How")
-      '(("**[Open a folder ->](compos:setup/open)**"
-         "Press `C-x C-f` and choose a folder. Its files list beside this page.")
-        ("**[Open the chat ->](compos:setup/chat)**"
-         "Press `C-c c` in the file you opened.")
-        ("**Ask one thing**"
-         "Type a question in the chat and press `RET`.")))
+      (list
+       (list "**[Open a folder ->](compos:setup/open)**"
+             (string-append "Press `" (setup--keys "C-x C-f" "Ctrl+O") "` and choose a folder. Its files list beside this page."))
+       (list "**[Open the chat ->](compos:setup/chat)**"
+             "Press `C-c c` in the file you opened.")
+       (list "**Ask one thing**"
+             "Type a question in the chat and press `RET`.")))
     "\n## Connect the agent\n\n"
     "**[Set up Compos ->](compos:setup/wizard)** chooses the model new chats use. "
     "A key is not needed to open and edit files.\n\n"
     "## Four keys\n\n"
     (setup--table '("Key" "What it does")
-      '(("`C-x C-f`" "Open a file or a folder.")
-        ("`C-x C-s`" "Save the buffer.")
-        ("`C-g`" "Stop anything. No key press is hard to undo.")
-        ("`M-x`" "Run any command by name.")))
+      (list
+       (list (string-append "`" (setup--keys "C-x C-f" "Ctrl+O") "`") "Open a file or a folder.")
+       (list (string-append "`" (setup--keys "C-x C-s" "Ctrl+S") "`") "Save the buffer.")
+       '("`C-g`" "Stop anything. No key press is hard to undo.")
+       '("`M-x`" "Run any command by name.")))
     "More keys: `C-h B` lists every binding.\n\n"
     "## What everything is\n\n"
     "- **Buffer** - holds text: a file, a chat, a mail thread, a web page, or command output.\n"

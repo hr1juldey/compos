@@ -344,8 +344,9 @@
       (check-contains! doc "](compos:setup/wizard)" "the wizard, second")
       (check-contains! doc "](compos:training/tutorial)" "the tutorial")
       (check-contains! doc "](compos:setup/ai)" "the AI guide")
-      (check-contains! doc "| `C-x C-f` |" "the open key")
-      (check-contains! doc "| `C-x C-s` |" "the save key")
+      ;; the keys the page names are the ones the current preset answers
+      (check-contains! doc (string-append "| `" (setup--keys "C-x C-f" "Ctrl+O") "` |") "the open key")
+      (check-contains! doc (string-append "| `" (setup--keys "C-x C-s" "Ctrl+S") "` |") "the save key")
       (check-contains! doc "| `C-g` |" "the stop key")
       (check-contains! doc "| `M-x` |" "the command key")
       (check-contains! doc "C-h B" "the door to every binding")

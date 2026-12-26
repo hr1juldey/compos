@@ -451,15 +451,63 @@
          (there (max 0 (min (- (length names) 1) (+ here delta)))))
     (list-ref names there)))
 
+(define (setup-wizard--agents-found)
+  "the connectors whose requirements this machine already meets"
+  (if (and (boundp 'setup-connector-requirements)
+           (boundp 'setup--unmet)
+           (boundp 'connector-names))
+      (filter (lambda (n) (null? (setup--unmet (setup-connector-requirements n))))
+              (connector-names))
+      '()))
+
+(define (setup-wizard--keys-card)
+  (let ((standard (and (boundp 'standard-keys) standard-keys)))
+    (component 'wizard/choice
+      (list 'title (if standard "Your keys: the standard preset" "Your keys: Emacs classic")
+            'detail (if standard
+                        "Ctrl+S saves, Ctrl+Z undoes, Ctrl+F finds, Ctrl+O opens, Ctrl+K opens the palette. M-x standard-keys-mode hands them to Emacs."
+                        "The Emacs chords answer: C-x C-f opens, C-x C-s saves, M-x runs anything. M-x standard-keys-mode hands them to a new user.")
+            'badge (if standard "standard" "emacs")
+            'tone "plain"
+            'actions (list (list "wizard:keys" (if standard "Use Emacs keys" "Use standard keys")))))))
+
+(define (setup-wizard--look-card)
+  (let ((look (if (boundp 'theme-current) (theme-current) "graphite")))
+    (component 'wizard/choice
+      (list 'title (string-append "Your look: " look)
+            'detail "graphite follows Blender's dark theme; graphite-light its light; paper is the reading page the old default came from."
+            'badge look
+            'tone "plain"
+            'actions (append
+                      (if (not (equal? look "graphite")) (list (list "wizard:look-graphite" "Graphite")) '())
+                      (if (not (equal? look "graphite-light")) (list (list "wizard:look-light" "Graphite light")) '())
+                      (if (not (equal? look "paper")) (list (list "wizard:look-paper" "Paper")) '()))))))
+
+(define (setup-wizard--agents-card)
+  (let ((found (setup-wizard--agents-found)))
+    (component 'wizard/choice
+      (list 'title "Agents, found in advance"
+            'detail (if (null? found)
+                        "No agent program is on this machine yet. Editing works without one; a hosted key is one paste in the next step."
+                        (string-append "Found on this machine: " (string-join found ", ")
+                                       ". Editing works without one; the next step connects a model."))
+            'badge (if (null? found) "none found" "ready")
+            'tone (if (null? found) "plain" "good")
+            'actions (list (list "wizard:connectors" "Choose a model ->"))))))
+
 (define (setup-wizard--start-blocks)
   ;; the step a machine with no ready connector opens on: the work comes
-  ;; before the model, and no key is needed to do it
+  ;; before the model, and no key is needed to do it. The three choices a
+  ;; first run wants sit on the same page, each found in advance and each
+  ;; skippable: the keys, the look, and the agents already installed.
   (append
     (list (list 'tag "div" 'class "wizard-lede"
                 'text "You can work before any model is chosen. Open a folder, edit, save. The next step connects a model."))
     (list (component 'wizard/choice
             (list 'title "Open a folder and edit"
-                  'detail "C-x C-f opens a file or a folder. The files list beside this page. C-x C-s saves. C-g stops anything."
+                  'detail (if (and (boundp 'standard-keys) standard-keys)
+                              "Ctrl+S saves, Ctrl+Z undoes, Ctrl+F finds, Ctrl+O opens. C-g stops anything."
+                              "C-x C-f opens a file or a folder. The files list beside this page. C-x C-s saves. C-g stops anything.")
                   'badge "no key needed" 'tone "plain"
                   'actions (list (list "wizard:start-open" "Open a folder"))))
           (component 'wizard/choice
@@ -467,6 +515,9 @@
                   'detail "A chat beside the work asks the model. The next step chooses it, and a hosted key is one paste."
                   'badge "next step" 'tone "plain"
                   'actions '())))
+    (list (setup-wizard--keys-card))
+    (list (setup-wizard--look-card))
+    (list (setup-wizard--agents-card))
     (list (component 'wizard/nav
             (list 'next (list "wizard:next" "Choose a model ->" "n"))))))
 
@@ -957,6 +1008,10 @@
      #t)
     ((equal? id "wizard:learn") (setup-open-learning-space!) #t)
     ((equal? id "wizard:start-open") (run-command "find-file") #t)
+    ((equal? id "wizard:keys") (run-command "standard-keys-mode") (setup-wizard-redraw! buf) #t)
+    ((equal? id "wizard:look-graphite") (load-theme "graphite") (setup-wizard-redraw! buf) #t)
+    ((equal? id "wizard:look-light") (load-theme "graphite-light") (setup-wizard-redraw! buf) #t)
+    ((equal? id "wizard:look-paper") (load-theme "paper") (setup-wizard-redraw! buf) #t)
     ((equal? id "wizard:connectors") (run-command "setup-wizard-connectors") #t)
     ((equal? id "wizard:rescan") (when (featurep 'laya) (laya-rescan!)) (setup-wizard--ollama-check!) (setup-wizard-redraw! buf) (message "Setup: scanned again") #t)
     (else (setup-model-card-click! buf id))))

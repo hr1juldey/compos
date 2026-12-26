@@ -186,3 +186,15 @@
   (lambda ()
     (run-command "onboarding")
     (check-true! (buffer-known? "welcome") "the welcome page opened")))
+
+(deftest 'the-start-step-shows-the-quick-setup-choices
+  "keys, look and agents sit on the start step, found in advance and skippable"
+  (lambda ()
+    (let ((blocks (format "~a" (setup-wizard--start-blocks))))
+      (check-true! (pair? (re-match "Your keys: the standard preset" blocks)) "the keys card")
+      (check-true! (pair? (re-match "wizard:keys" blocks)) "the keys toggle")
+      (check-true! (pair? (re-match "Your look: " blocks)) "the look card")
+      ;; the current look's action is not drawn: only the others are offered
+      (check-true! (pair? (re-match "wizard:look-light" blocks)) "the look action")
+      (check-true! (pair? (re-match "Agents, found in advance" blocks)) "the agents card, found in advance")
+      (check-true! (pair? (re-match "wizard:connectors" blocks)) "the agents stay skippable"))))
