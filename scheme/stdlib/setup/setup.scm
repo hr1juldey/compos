@@ -650,7 +650,7 @@
     (setup--table '("Step" "How")
       '(("**[Open a folder ->](compos:setup/open)**"
          "Press `C-x C-f` and choose a folder. Its files list beside this page.")
-        ("**[Open the folder's chat ->](compos:setup/chat)**"
+        ("**[Open the chat ->](compos:setup/chat)**"
          "Press `C-c c` in the file you opened.")
         ("**Ask one thing**"
          "Type a question in the chat and press `RET`.")))
@@ -679,6 +679,12 @@
     (setup--show-document! "Welcome to Compos" (setup-welcome-document) "welcome")
     ;; the Start room, when the wizard package that defines it is loaded
     (if (boundp 'setup-start-room!) (setup-start-room!) #f)))
+
+;; The docs name this command (USER-GUIDE.md, INSTALL.md, the onboarding
+;; skill); the package that carried it left the tree in c8ae7acc. The first
+;; minute it promised is the welcome page now, so the name opens that.
+(define-command "onboarding" "Open the welcome page: the first minute"
+  (lambda () (run-command "setup-welcome")))
 
 (define-command "setup-ai-guide" "Read the first-run AI setup guide"
   (lambda ()

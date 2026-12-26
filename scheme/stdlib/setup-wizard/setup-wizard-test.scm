@@ -180,3 +180,9 @@
   (lambda ()
     (check-false! menubar-visible "the menu titles rest hidden")
     (check-true! group-tabs-visible "the rooms show as tabs")))
+
+(deftest 'the-command-the-docs-name-opens-the-welcome
+  "M-x onboarding is on the catalog again: it opens the welcome page"
+  (lambda ()
+    (run-command "onboarding")
+    (check-true! (buffer-known? "welcome") "the welcome page opened")))
