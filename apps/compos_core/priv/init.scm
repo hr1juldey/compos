@@ -94,6 +94,9 @@
 (require 'permissions)
 (require 'keys)
 (require 'keymaps)
+;; the standard preset a first run gets: C-s saves, C-z undoes, C-f finds,
+;; C-o opens, C-k commands; it reprints the echo hints, so it follows keymaps
+(require 'standard-keys)
 (require 'package)
 (require 'messages)
 ;; popups after popper.el; its keys take the backtick family from groups.scm

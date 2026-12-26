@@ -355,10 +355,21 @@
 ;; set (the build line, vscode's keys) must survive it
 (defvar '*echo-extra-hints* '())
 
+;; A package may translate a hint's key by its command: the standard preset
+;; (standard-keys.scm) sets this so a hint whose command it binds prints the
+;; preset's chord. #f prints every hint's own key.
+(defvar '*echo-hints-translate* #f)
+
 (define (echo-hints-of hints)
   ;; each hint's key as a keycap prints it; a name that is not a key stays
-  (map (lambda (h) (cons (key-symbols (car h)) (cdr h)))
-       (append hints (map cadr *echo-extra-hints*))))
+  (let ((tr *echo-hints-translate*))
+    (map (lambda (h)
+           (cons (key-symbols
+                  (if (and tr (= (length h) 3) (tr (caddr h)))
+                      (tr (caddr h))
+                      (car h)))
+                 (cdr h)))
+         (append hints (map cadr *echo-extra-hints*)))))
 
 (effects! '(read))
 (public! 'echo-hints-of "(echo-hints-of HINTS) — HINTS and the extra hints packages keep, each key as a keycap prints it")
